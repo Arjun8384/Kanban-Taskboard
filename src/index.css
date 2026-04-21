@@ -101,6 +101,14 @@ input, select {
   outline: none;
 }
 
+.card input {
+  width: 100%;
+  padding: 6px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+}
+
 
 .search {
   margin: 10px 40px;
@@ -127,4 +135,27 @@ button {
 
 button:hover {
   transform: translateY(-4px);
+}
+
+.delete-btn {
+  background: transparent;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: #ff4d4d;
+}
+
+.delete-btn:hover {
+  transform: scale(1.2);
+}
+
+.task-text-btn {
+  all: unset;
+  cursor: pointer;
+  flex: 1;
+}
+
+.task-text-btn:focus {
+  outline: 2px solid rgba(255,255,255,0.4);
+  border-radius: 4px;
 }

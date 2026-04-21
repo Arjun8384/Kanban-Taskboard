@@ -73,6 +73,31 @@ function App() {
     }));
   };
 
+  const deleteTask = (id) => {
+    setTasks(prev => {
+      const newTasks = {};
+      
+      for (const key in prev) {
+        newTasks[key] = prev[key].filter(t => t.id !== id);
+      }
+      return newTasks;
+    });
+  };
+
+  const updateTask = (id, newText) => {
+  setTasks(prev => {
+    const updated = {};
+
+    for (let key in prev) {
+      updated[key] = prev[key].map(task =>
+        task.id === id ? { ...task, text: newText } : task
+      );
+    }
+
+    return updated;
+  });
+  };
+
   return (
     <>
       <Navbar />
@@ -84,9 +109,9 @@ function App() {
         onDragEnd={handleDragEnd}
       >
         <div className="board">
-          <Column id="todo" title="To Do" tasks={tasks.todo} search={search} />
-          <Column id="inProgress" title="In Progress" tasks={tasks.inProgress} search={search} />
-          <Column id="done" title="Done" tasks={tasks.done} search={search} />
+          <Column id="todo" title="To Do" tasks={tasks.todo} search={search} deleteTask={deleteTask} updateTask={updateTask} />
+          <Column id="inProgress" title="In Progress" tasks={tasks.inProgress} search={search} deleteTask={deleteTask} updateTask={updateTask} />
+          <Column id="done" title="Done" tasks={tasks.done} search={search} deleteTask={deleteTask} updateTask={updateTask} />
         </div>
       </DndContext>
 

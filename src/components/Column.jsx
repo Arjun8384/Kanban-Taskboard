@@ -2,10 +2,10 @@ import { useDroppable } from "@dnd-kit/core";
 import TaskCard from "./TaskCard";
 import PropTypes from "prop-types";
 
-function Column({ id, title, tasks, search }) {
+function Column({ id, title, tasks, search, deleteTask, updateTask }) {
   const { setNodeRef } = useDroppable({ id });
 
-  const filtered = tasks.filter(t =>
+  const filtered = (tasks || []).filter(t =>
     t.text.toLowerCase().includes(search.toLowerCase())
   );
 
@@ -13,7 +13,9 @@ function Column({ id, title, tasks, search }) {
   id: PropTypes.string.isRequired,
   title: PropTypes.string.isRequired,
   tasks: PropTypes.array.isRequired,
-  search: PropTypes.string
+  search: PropTypes.string,
+  deleteTask: PropTypes.func.isRequired,
+  updateTask: PropTypes.func.isRequired
 };
 
   return (
@@ -21,7 +23,12 @@ function Column({ id, title, tasks, search }) {
       <h3>{title}</h3>
 
       {filtered.map(task => (
-        <TaskCard key={task.id} task={task} />
+        <TaskCard 
+        key={task.id} 
+        task={task} 
+        deleteTask={deleteTask} 
+        updateTask={updateTask}
+        />
       ))}
     </div>
   );

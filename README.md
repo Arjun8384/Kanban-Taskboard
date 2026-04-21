@@ -76,7 +76,7 @@ npm run dev
 
 ## 🌐 Live Demo
 
-👉 [Click here to view live project](https://your-vercel-link.vercel.app)
+👉 [Click here to view live project]: https://kanban-taskboard-six.vercel.app/
 
 ---
 
